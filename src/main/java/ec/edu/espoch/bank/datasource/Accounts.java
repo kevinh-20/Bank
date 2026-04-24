@@ -11,9 +11,14 @@ public class Accounts {
         return true;
     }
 
-    public boolean withdrawMoney(float value) {
-
-        return true;
+    public boolean withdrawMoney(Account account, float value) {
+        boolean resp = false;
+        if (account.getBalance() > value) {
+            float newBalance = account.getBalance() - value;
+            account.setBalance(newBalance);
+            resp = true;
+        }
+        return resp;
     }
 
     private float calculateInterest() {
